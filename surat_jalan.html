@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SURAT JALAN BARANG - Besmindo Materi Sewatama</title>
+  <link rel="stylesheet" href="style_surat.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      padding: 30px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #004080;
+    }
+    header h2 {
+      margin-top: 10px;
+      font-size: 22px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 6px;
+      box-sizing: border-box;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background: #004080;
+      color: white;
+    }
+    .signature-section {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      gap: 10px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+    .signature-box {
+      flex: 1 1 25%;
+      min-width: 200px;
+      text-align: center;
+    }
+    .signature-box label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .signature-box input[type="text"] {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 5px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    canvas {
+      width: 100%;
+      height: 80px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    .buttons {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .buttons button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 0 10px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #004080;
+      color: white;
+      transition: background 0.3s;
+    }
+    .buttons button:hover {
+      background: #0066cc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>BESMINDO MATERI SEWATAMA</h1>
+      <p>Sales, Lasing, and Services Of Oilfield Equipment</p>
+      <p>Jl. Duri - Dumai No.Km. 09, Balai Makam, Kecamatan Bathin Solapan, Bengkalis Regency, Riau 28983</p>
+      <p>Telp: (62-765)5620049 | Fax: (62-21)883 35711</p>
+      <h2>SURAT JALAN BARANG</h2>
+    </header>
+
+    <form action="submit_surat.php" method="POST">
+      <div class="form-group">
+        <label>Tujuan:</label>
+        <input type="text" name="tujuan" required>
+      </div>
+      <div class="form-group">
+        <label>Alamat Tujuan:</label>
+        <input type="text" name="alamat_tujuan" required>
+      </div>
+      <div class="form-group">
+        <label>Pengirim:</label>
+        <input type="text" name="pengirim" required>
+      </div>
+      <div class="form-group">
+        <label>Nomor Angkutan:</label>
+        <input type="text" name="sarana_angkut" required>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama Barang</th>
+            <th>Quantity</th>
+            <th>Satuan</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <?php for ($i = 1; $i <= 4; $i++): ?>
+          <tr>
+            <td>1</td>
+            <td><input type="text" name="nama_barang[]"></td>
+            <td><input type="number" name="qty[]"></td>
+            <td><input type="text" name="satuan[]"></td>
+            <td><input type="text" name="keterangan[]"></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><input type="text" name="nama_barang[]"></td>
+            <td><input type="number" name="qty[]"></td>
+            <td><input type="text" name="satuan[]"></td>
+            <td><input type="text" name="keterangan[]"></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><input type="text" name="nama_barang[]"></td>
+            <td><input type="number" name="qty[]"></td>
+            <td><input type="text" name="satuan[]"></td>
+            <td><input type="text" name="keterangan[]"></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><input type="text" name="nama_barang[]"></td>
+            <td><input type="number" name="qty[]"></td>
+            <td><input type="text" name="satuan[]"></td>
+            <td><input type="text" name="keterangan[]"></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><input type="text" name="nama_barang[]"></td>
+            <td><input type="number" name="qty[]"></td>
+            <td><input type="text" name="satuan[]"></td>
+            <td><input type="text" name="keterangan[]"></td>
+          </tr>
+          <?php endfor; ?>
+        </tbody>
+      </table>
+
+      <div class="signature-section">
+        <div class="signature-box">
+          <label>PENGIRIM</label>
+          <input type="text" name="pengirim">
+          <canvas id="ttd_pengirim" width="250" height="80"></canvas>
+          <input type="hidden" name="ttd_pengirim" id="ttd_pengirim_input">
+        </div>
+        <div class="signature-box">
+          <label>SECURITY</label>
+          <input type="text" name="security">
+          <canvas id="ttd_security" width="250" height="80"></canvas>
+          <input type="hidden" name="ttd_security" id="ttd_security_input">
+        </div>
+        <div class="signature-box">
+          <label>PENERIMA</label>
+          <input type="text" name="penerima">
+          <canvas id="ttd_penerima" width="250" height="80"></canvas>
+          <input type="hidden" name="ttd_penerima" id="ttd_penerima_input">
+        </div>
+        <div class="signature-box">
+          <label>DIKETAHUI OLEH PIMPINAN</label>
+          <input type="text" name="diketahui_oleh_pimpinan">
+          <canvas id="ttd_pimpinan" width="250" height="80"></canvas>
+          <input type="hidden" name="ttd_pimpinan" id="ttd_pimpinan_input">
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button type="submit">Kirim Surat Jalan</button>
+        <button type="button" onclick="window.print()">Cetak PDF</button>
+        <button type="button" onclick="window.location.href='dashboard.html'">Kembali</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function enableSignature(canvasId, inputId) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext("2d");
+      let drawing = false;
+
+      canvas.addEventListener("mousedown", () => drawing = true);
+      canvas.addEventListener("mouseup", () => {
+        drawing = false;
+        document.getElementById(inputId).value = canvas.toDataURL();
+      });
+      canvas.addEventListener("mousemove", e => {
+        if (!drawing) return;
+        const rect = canvas.getBoundingClientRect();
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#000";
+        ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+      });
+    }
+
+    enableSignature("ttd_pengirim", "ttd_pengirim_input");
+    enableSignature("ttd_security", "ttd_security_input");
+    enableSignature("ttd_penerima", "ttd_penerima_input");
+    enableSignature("ttd_pimpinan", "ttd_pimpinan_input");
+  </script>
+</body>
+</html>

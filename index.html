@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PERMINTAAN BARANG - Besmindo Materi Sewatama</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 15px;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(1px);
+      padding: 30px;
+      max-width: 900px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #004080;
+    }
+    header h2 {
+      margin-top: 10px;
+      font-size: 22px;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    textarea {
+      resize: vertical;
+      height: 80px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background: #004080;
+      color: white;
+    }
+    .approval-section {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .approval {
+      flex: 1 1 22%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .approval label {
+      display: block;
+      min-height: 40px;
+      line-height: 1.2;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .approval input[type="text"],
+    .approval input[type="date"] {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .button-group button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background: #004080;
+      color: white;
+      transition: background 0.3s;
+    }
+    .button-group button:hover {
+      background: #0066cc;
+    }
+
+    @media print {
+      @page {
+        margin: 20mm;
+      }
+      body {
+        -webkit-print-color-adjust: exact;
+      }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .approval {
+        page-break-inside: avoid;
+      }
+      input[type="date"] {
+        font-size: 12pt;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>BESMINDO MATERI SEWATAMA</h1>
+      <p>Sales, Leasing, and Services Of Oilfield Equipment</p>
+      <p>Jl. Duri - Dumai No.Km. 09, Balai Makam, Kecamatan Bathin Solapan, Bengkalis Regency, Riau 28983</p>
+      <p>Telp: (62-765)5620049 | Fax: (62-21)883 35711</p>
+      <h2>PERMINTAAN BARANG</h2>
+    </header>
+
+    <section class="form-section">
+      <form id="permintaanForm" action="submit.php" method="POST">
+        <div class="form-group">
+          <label for="tanggal">Tanggal:</label>
+          <input type="date" id="tanggal" name="tanggal" required>
+        </div>
+        <div class="form-group">
+          <label for="departemen">Departemen/Rig:</label>
+          <input type="text" id="carta_kerja" name="carta_kerja" required>
+        </div>
+        <div class="form-group">
+          <label for="dokumen">No. Dok:</label>
+          <input type="text" id="dokumen" name="dokumen" required>
+        </div>
+        <div class="form-group">
+          <label for="keterangan">Keterangan Penggunaan:</label>
+          <textarea id="keterangan" name="keterangan" required></textarea>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Deskripsi Barang</th>
+              <th>No. Kode</th>
+              <th>No. Asset</th>
+              <th>Jumlah</th>
+              <th>Unit</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><input type="text" name="deskripsi[]" required></td>
+              <td><input type="text" name="kode[]" required></td>
+              <td><input type="text" name="asset[]" required></td>
+              <td><input type="number" name="jumlah[]" required></td>
+              <td><input type="text" name="unit[]" required></td>
+              <td><input type="text" name="statusbarang[]" required></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="approval-section">
+          <div class="approval">
+            <label>Diminta Oleh:</label>
+            <input type="text" name="diminta_oleh" required>
+            <input type="date" name="tanggal_diminta" required>
+          </div>
+          <div class="approval">
+            <label>Diketahui Pimpinan Dept:</label>
+            <input type="text" name="diketahui_pimpinan_dept" required>
+            <input type="date" name="tanggal_diketahui" required>
+          </div>
+          <div class="approval">
+            <label>Disetujui Manager Operasi:</label>
+            <input type="text" name="disetujui_manager_operasi" required>
+            <input type="date" name="tanggal_disetujui" required>
+          </div>
+          <div class="approval">
+            <label>Warehouse:</label>
+            <input type="text" name="warehouse" required>
+            <input type="date" name="tanggal_warehouse" required>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="submit">Kirim Permintaan</button>
+          <button type="button" onclick="window.print()">Cetak PDF</button>
+          <button type="button" onclick="window.location.href='dashboard.html'">Kembali</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById("permintaanForm").addEventListener("submit", function() {
+      alert("Permintaan barang terkirim!");
+    });
+  </script>
+</body>
+</html>
